@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan | Andi & Siti</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #f9f6f2, #efe7da);
+      color: #4a3f35;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 40px 25px;
+      border-radius: 16px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      margin: 10px 0;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 5px;
+      color: #b2955b;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: #b2955b;
+      margin: 20px auto;
+    }
+
+    .text {
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .date {
+      font-size: 15px;
+      font-weight: 500;
+      margin: 20px 0;
+    }
+
+    .countdown {
+      font-size: 18px;
+      color: #b2955b;
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    button {
+      background: #b2955b;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      font-size: 14px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #9e814b;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 13px;
+      color: #777;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Wedding Invitation</h2>
+    <h1>Andi & Siti</h1>
+
+    <div class="divider"></div>
+
+    <p class="text">
+      Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang
+      Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.
+    </p>
+
+    <div class="date">
+      Minggu, 20 April 2026<br>
+      Pukul 10.00 WIB<br>
+      Gedung Serbaguna Jakarta
+    </div>
+
+    <div class="countdown" id="countdown"></div>
+
+    <a href="https://maps.google.com" target="_blank">
+      <button>Lihat Lokasi</button>
+    </a>
+
+    <footer>
+      Merupakan suatu kehormatan dan kebahagiaan bagi kami
+    </footer>
+  </div>
+
+  <script>
+    const weddingDate = new Date("April 20, 2026 10:00:00").getTime();
+    const countdown = document.getElementById("countdown");
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance < 0) {
+        countdown.innerHTML = "Hari Bahagia Telah Tiba";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+      countdown.innerHTML = `${days} Hari • ${hours} Jam • ${minutes} Menit`;
+    }, 1000);
+  </script>
+
+</body>
+</html>
